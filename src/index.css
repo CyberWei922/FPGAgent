@@ -5016,9 +5016,9 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-
   .blueprint-grid, .verify-columns { grid-template-columns: 1fr; }
   .showcase-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .showcase-pipe-node { border-bottom: 1px solid var(--line); }
-  .showcase-bento-lead { grid-template-columns: 1fr; }
-  .showcase-bento { grid-template-columns: 1fr; }
-  .showcase-authors-grid { grid-template-columns: 1fr; }
+  .showcase-bento-lead { grid-template-columns: minmax(0, 1fr); }
+  .showcase-bento { grid-template-columns: minmax(0, 1fr); }
+  .showcase-authors-grid { grid-template-columns: minmax(0, 1fr); }
   .showcase-repo-banner { flex-direction: column; align-items: flex-start; }
   .showcase-closing-card { flex-direction: column; align-items: flex-start; }
 }
@@ -5063,7 +5063,9 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-
   .app-frame[data-view="showcase"] {
     height: auto;
     min-height: 100dvh;
-    overflow: visible;
+    width: 100%;
+    overflow-x: clip;
+    overflow-y: visible;
     padding-bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
   }
 
@@ -5550,15 +5552,20 @@ button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-
   }
 
   /* Product Showcase on mobile */
-  .showcase-stage { min-height: 100dvh; overflow: visible; }
+  .showcase-stage { min-height: 100dvh; width: 100%; overflow-x: clip; overflow-y: visible; }
   .showcase-topbar { position: fixed; top: 0; left: 0; right: 0; padding: 0 12px 4px; }
-  .showcase-scroll { height: auto; overflow: visible; }
-  .showcase-hero { min-height: 100dvh; }
+  .showcase-scroll { height: auto; width: 100%; overflow-x: clip; overflow-y: visible; }
+  .showcase-hero { min-height: 100dvh; width: 100%; overflow: hidden; }
   .showcase-topbar-subtitle, .showcase-topbar-sep, .showcase-topbar-btn:first-child span { display: none; }
-  .showcase-pipeline { grid-template-columns: 1fr; }
+  .showcase-pipeline { grid-template-columns: minmax(0, 1fr); }
   .showcase-pipe-node { border-right: 0; }
   .showcase-pipe-node:last-child { border-bottom: 0; }
-  .mock-bottom-strip { grid-template-columns: 1fr; }
+  .showcase-bento-lead,
+  .showcase-bento-card { min-width: 0; max-width: 100%; padding: 18px; }
+  .showcase-code-preview,
+  .showcase-workbench-mock { min-width: 0; max-width: 100%; }
+  .showcase-verify-strip { flex-wrap: wrap; }
+  .mock-bottom-strip { grid-template-columns: minmax(0, 1fr); }
   .mock-board-box { border-left: 0; border-top: 1px solid var(--line); }
 
   /* Dialogs on mobile */

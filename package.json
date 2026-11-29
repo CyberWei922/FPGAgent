@@ -16,6 +16,7 @@
     "test:engine": "vitest run tests/engine.test.ts",
     "test:agent": "vitest run tests/agent.test.ts",
     "test:platform": "vitest run tests/llmClient.test.ts tests/function.test.ts",
+    "render:inline": "node scripts/render-inline-fpga.mjs",
     "check:function": "deno check functions/index.ts",
     "dev:function": "deno run --allow-net --allow-env=LLM_API_KEY,LLM_BASE_URL,LLM_MODEL,ALLOWED_ORIGINS,DAILY_LIMIT_PER_IP dev/function-local.ts"
   },
