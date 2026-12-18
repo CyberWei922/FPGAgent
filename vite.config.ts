@@ -116,6 +116,7 @@ function localGatewayProxyPlugin(): Plugin {
 }
 
 export default defineConfig(({ mode }) => ({
+  base: process.env.VITE_BASE_PATH ?? '/',
   plugins: [react(), tailwindcss(), localGatewayProxyPlugin()],
   server: { host: '127.0.0.1', proxy: functionProxy },
   preview: { host: '127.0.0.1', proxy: functionProxy },

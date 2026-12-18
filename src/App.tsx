@@ -425,7 +425,7 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    if (api) return;
+    if (api || import.meta.env.VITE_STATIC_MODE === 'true') return;
     let active = true;
     void fetchQuotaStatus().then((status) => {
       if (!active || !status) return;
@@ -538,10 +538,13 @@ export default function App() {
     : siteModels.some((m) => m.id === siteModel)
       ? siteModel
       : siteModels[0]?.id ?? 'qwen3.8-flash';
+  const isStaticBuild = import.meta.env.VITE_STATIC_MODE === 'true';
   const providerLabel = api
     ? localizeProviderName(api.providerId, getProviderPreset(api.providerId)?.name ?? L('自定义 API', 'Custom API'), locale)
-    : L('站点默认', 'Site Default');
-  const siteQuotaNotice = !api ? { remaining: remainingQuota, limit: dailyQuotaLimit } : undefined;
+    : isStaticBuild
+      ? L('自备 API Key', 'BYOK')
+      : L('站点默认', 'Site Default');
+  const siteQuotaNotice = !api && !isStaticBuild ? { remaining: remainingQuota, limit: dailyQuotaLimit } : undefined;
 
   function handleSelectModel(modelId: string) {
     if (!api) {
@@ -900,6 +903,10 @@ export default function App() {
   }
 
   async function run(prompt: string, preset?: PresetProject) {
+    if (isStaticBuild && !preset && !api) {
+      openSettings('api');
+      return;
+    }
     const controller = new AbortController();
     abortRef.current?.abort();
     abortRef.current = controller;
@@ -1737,11 +1744,13 @@ export default function App() {
 
   const homeQuotaText = api
     ? L(`自定义 API · ${providerLabel}`, `Custom API · ${providerLabel}`)
-    : remainingQuota !== undefined && dailyQuotaLimit !== undefined
-      ? L(`站点免费额度 · ${remainingQuota}/${dailyQuotaLimit}`, `Free Quota · ${remainingQuota}/${dailyQuotaLimit}`)
-      : remainingQuota !== undefined
-        ? L(`站点免费额度 · 剩 ${remainingQuota} 次`, `Free Quota · ${remainingQuota} left`)
-        : L('站点免费额度', 'Free Site Quota');
+    : isStaticBuild
+      ? L('纯静态版 · 配置 API Key', 'Static Mode · Configure API Key')
+      : remainingQuota !== undefined && dailyQuotaLimit !== undefined
+        ? L(`站点免费额度 · ${remainingQuota}/${dailyQuotaLimit}`, `Free Quota · ${remainingQuota}/${dailyQuotaLimit}`)
+        : remainingQuota !== undefined
+          ? L(`站点免费额度 · 剩 ${remainingQuota} 次`, `Free Quota · ${remainingQuota} left`)
+          : L('站点免费额度', 'Free Site Quota');
 
   const wbTitleVersion = applied.current?.version ?? version;
 
